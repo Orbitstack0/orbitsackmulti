@@ -1,0 +1,20 @@
+---
+import BrazilIcon from './IndicatorBrazil.astro';
+// Handshake: Google Material Icons, Apache-2.0.
+const items = [
+  { type: 'clock', value: '+18', prefix: '+', number: 18, suffix: '', text: 'Anos de experiência em seguros' },
+  { type: 'handshake', value: '100%', prefix: '', number: 100, suffix: '%', text: 'De satisfação dos nossos clientes' },
+  { type: 'support', value: '24h', prefix: '', number: 24, suffix: 'h', text: 'De atendimento online' },
+  { type: 'brazil', value: 'Nacional', text: 'Atendimento em todo o Brasil' },
+];
+---
+<section class="benefits indicators" aria-label="Indicadores institucionais"><div class="wrap benefits-grid indicators-grid">{items.map((item, i) => <article class="indicator" style={`--indicator-delay:${i * 150}ms`}>
+  <div class="indicator-icon" aria-hidden="true">
+    {item.type === 'clock' && <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="23"/><circle cx="32" cy="32" r="19.5" opacity=".35"/><path d="M32 12v3M32 49v3M12 32h3M49 32h3"/><g class="clock-hands"><path d="M32 20v12l8 5"/><circle cx="32" cy="32" r="1.5" fill="currentColor" stroke="none"/></g></svg>}
+    {item.type === 'handshake' && <svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><g class="handshake-motion"><svg x="8" y="8" width="48" height="48" viewBox="0 0 24 24"><path d="M12.22,19.85c-0.18,0.18-0.5,0.21-0.71,0c-0.18-0.18-0.21-0.5,0-0.71l3.39-3.39l-1.41-1.41l-3.39,3.39 c-0.19,0.2-0.51,0.19-0.71,0c-0.21-0.21-0.18-0.53,0-0.71l3.39-3.39l-1.41-1.41l-3.39,3.39c-0.18,0.18-0.5,0.21-0.71,0 c-0.19-0.19-0.19-0.51,0-0.71l3.39-3.39L9.24,10.1l-3.39,3.39c-0.18,0.18-0.5,0.21-0.71,0c-0.19-0.2-0.19-0.51,0-0.71L9.52,8.4 l1.87,1.86c0.95,0.95,2.59,0.94,3.54,0c0.98-0.98,0.98-2.56,0-3.54l-1.86-1.86l0.28-0.28c0.78-0.78,2.05-0.78,2.83,0l4.24,4.24 c0.78,0.78,0.78,2.05,0,2.83L12.22,19.85z M21.83,13.07c1.56-1.56,1.56-4.09,0-5.66l-4.24-4.24c-1.56-1.56-4.09-1.56-5.66,0 l-0.28,0.28l-0.28-0.28c-1.56-1.56-4.09-1.56-5.66,0L2.17,6.71c-1.42,1.42-1.55,3.63-0.4,5.19l1.45-1.45 C2.83,9.7,2.96,8.75,3.59,8.12l3.54-3.54c0.78-0.78,2.05-0.78,2.83,0l3.56,3.56c0.18,0.18,0.21,0.5,0,0.71 c-0.21,0.21-0.53,0.18-0.71,0L9.52,5.57l-5.8,5.79c-0.98,0.97-0.98,2.56,0,3.54c0.39,0.39,0.89,0.63,1.42,0.7 c0.07,0.52,0.3,1.02,0.7,1.42c0.4,0.4,0.9,0.63,1.42,0.7c0.07,0.52,0.3,1.02,0.7,1.42c0.4,0.4,0.9,0.63,1.42,0.7 c0.07,0.54,0.31,1.03,0.7,1.42c0.47,0.47,1.1,0.73,1.77,0.73c0.67,0,1.3-0.26,1.77-0.73L21.83,13.07z"/></svg></g></svg>}
+    {item.type === 'support' && <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="26" r="9"/><path d="M16 51c1-8 7-12 16-12s15 4 16 12M19 27v-3a13 13 0 0 1 26 0v3M18 25h3v9h-3a3 3 0 0 1-3-3v-3a3 3 0 0 1 3-3ZM46 25h-3v9h3a3 3 0 0 0 3-3v-3a3 3 0 0 0-3-3ZM44 34c0 4-3 6-8 6"/><circle cx="34" cy="40" r="1.5" fill="currentColor" stroke="none"/><g class="sound-waves"><path d="M52 23c1.7 1.8 1.7 5.2 0 7M55 20c3.4 3.6 3.4 9.4 0 13"/></g></svg>}
+    {item.type === 'brazil' && <BrazilIcon />}
+  </div>
+  <h2 class:list={['indicator-value', { 'indicator-word': item.type === 'brazil' }]} aria-label={item.value}>{item.number !== undefined ? <span aria-hidden="true" data-count={item.number} data-prefix={item.prefix} data-suffix={item.suffix}>{item.value}</span> : item.value}</h2>
+  <p>{item.text}</p>
+</article>)}</div></section>

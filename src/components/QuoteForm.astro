@@ -1,0 +1,11 @@
+---
+import { seguros } from '../data/seguros';
+---
+<form class="quote-form" id="form-cotacao">
+  <div class="form-row"><label>Nome completo <span>*</span><input name="nome" autocomplete="name" required placeholder="Como podemos chamar você?" /></label><label>Telefone ou WhatsApp <span>*</span><input type="tel" name="telefone" autocomplete="tel" required placeholder="(00) 00000-0000" /></label></div>
+  <div class="form-row"><label>E-mail <span>*</span><input type="email" name="email" autocomplete="email" required placeholder="voce@exemplo.com" /></label><label>Modalidade de seguro <span>*</span><select name="seguro" required><option value="">Selecione uma modalidade</option>{seguros.map(seguro => <option>{seguro.title}</option>)}</select></label></div>
+  <label>Mensagem <span class="optional">(opcional)</span><textarea name="mensagem" rows="3" placeholder="Conte um pouco sobre o que você procura."></textarea></label>
+  <div class="form-bottom"><button class="button button-dark" type="submit">Solicitar minha cotação <span aria-hidden="true">↗</span></button><p>Você será direcionado ao WhatsApp para revisar e enviar sua solicitação.</p></div>
+  <p class="form-privacy">Seus dados serão utilizados para atender à sua solicitação.</p>
+  <p class="form-status" role="status" aria-live="polite"></p>
+</form>

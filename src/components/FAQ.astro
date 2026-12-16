@@ -1,0 +1,18 @@
+---
+const groups = [
+  { title: 'Sobre seguros', items: [
+    ['Como escolher o seguro ideal para mim?', 'Cada pessoa tem uma realidade diferente. Nossa equipe busca entender suas necessidades, apresentar as opções disponíveis e ajudar você a escolher a proteção que faz sentido para sua vida.'],
+    ['Quais tipos de seguros vocês oferecem?', 'Trabalhamos com seguros de automóveis, empresas, residências, condomínios, vida e outros ramos, além de consórcios. Conte com nossa equipe para encontrar a solução adequada para você.'],
+  ]},
+  { title: 'Sobre a cotação', items: [
+    ['Como posso solicitar uma cotação?', 'Entre em contato com nossa equipe e conte um pouco sobre o que você procura. Vamos entender suas necessidades e buscar as opções mais adequadas para você.'],
+    ['Quais informações preciso fornecer?', 'Inicialmente, precisamos dos seus dados de contato e do tipo de seguro que você procura. Nossa equipe vai orientar você sobre as demais informações durante o atendimento.'],
+    ['Posso tirar dúvidas antes de contratar?', 'Claro! Queremos que você se sinta seguro em cada decisão. Estamos à disposição para esclarecer suas dúvidas, explicar as coberturas e ajudar você a escolher com tranquilidade.'],
+  ]},
+  { title: 'Sobre o atendimento', items: [
+    ['Vocês trabalham com diferentes seguradoras?', 'Sim! Trabalhamos com diferentes seguradoras para buscar opções de cobertura que atendam às suas necessidades e respeitem sua realidade.'],
+    ['Posso contar com a Multilife após contratar meu seguro?', 'Nosso compromisso é construir uma relação de confiança com você. Conte com nossa equipe para orientações sobre seu seguro, esclarecimento de dúvidas e auxílio em caso de imprevistos, conforme as condições contratadas.'],
+  ]},
+];
+---
+<section class="faq section" id="duvidas"><div class="wrap faq-layout"><div class="faq-intro reveal"><p class="eyebrow">ESTAMOS AQUI PARA AJUDAR</p><h2>As boas escolhas começam com boas <span>perguntas.</span></h2><p>Sabemos que escolher um seguro pode gerar dúvidas. Estamos aqui para ouvir você, esclarecer suas perguntas e ajudar na sua decisão.</p><a href="#cotacao" class="text-link">Fale com a gente <span aria-hidden="true">↗</span></a></div><div class="faq-groups">{groups.map((group, i) => <div class="faq-group"><p class="faq-category"><span>0{i + 1}</span> {group.title}</p>{group.items.map(([question, answer]) => <details><summary>{question}<span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>{answer}</p></div></details>)}</div>)}</div></div></section>
