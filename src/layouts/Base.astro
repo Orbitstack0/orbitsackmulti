@@ -4,6 +4,8 @@ import '../styles/service-experience.css';
 import '../styles/partners-location.css';
 import { contato } from '../data/contato';
 const { title = 'Multilife | Corretora de Seguros', description = 'Soluções em seguros para proteger você, sua família e seu negócio.' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const socialImage = new URL('/identidade/marca-verde.png', Astro.site);
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -11,9 +13,17 @@ const { title = 'Multilife | Corretora de Seguros', description = 'Soluções em
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:image" content={socialImage} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
     <meta name="theme-color" content="#b5d8be" />
     <link rel="preload" href="/fontes/chivo-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
     <link rel="icon" type="image/png" sizes="32x32" href="/identidade/icone-32.png" />
