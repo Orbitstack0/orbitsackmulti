@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://multilifeseguros.com.br/sitemap.xml
