@@ -5,5 +5,5 @@ const { seguro, index } = Astro.props;
 <article class="insurance-card reveal" style={`--delay:${index % 3 * 70}ms`}>
   <div class="card-top"><span class="card-icon"><Icon name={seguro.icon} /></span><span class="card-tag">{seguro.tag}</span></div>
   <h3>{seguro.title}</h3><p>{seguro.description}</p>
-  <button class="card-link service-open" type="button" data-service-index={index}>Conheça o serviço <span aria-hidden="true">↗</span><span class="sr-only">: {seguro.title}</span></button>
+  <button class="card-link service-open" type="button" data-service-index={index}>Conheça o serviço <span aria-hidden="true"><svg class="ui-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></span><span class="sr-only">: {seguro.title}</span></button>
 </article>

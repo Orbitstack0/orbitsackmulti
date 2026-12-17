@@ -95,3 +95,5 @@ body{font-family:ChivoMenu,Arial,sans-serif;letter-spacing:-.01em}p{line-height:
  .menu-panel .side-social-icons span{display:block;width:26px;height:26px}
  .menu-panel .side-social-icons span:last-child svg{fill:currentColor}
 }
+
+.ui-symbol{display:inline-block;width:1em;height:1em;vertical-align:-.08em;flex:none}.menu-toggle,.menu-toggle:hover,.menu-toggle:active,.menu-toggle:focus{appearance:none;-webkit-appearance:none;color:var(--ink)}.menu-toggle span{background-color:currentColor}

@@ -127,6 +127,7 @@ if (experience) {
     brand.classList.add('is-visible'); await wait(400);
     if (ticket !== token || state !== 'loading') return;
     chosen = index; previous = trigger; picture.src = image.src;
+    picture.dataset.serviceIndex = String(index);
     picture.style.objectPosition = ['76% 50%', '50% 50%', '50% 50%', '50% 50%', '50% 50%', '47% 50%'][index];
     dialog.querySelector<HTMLElement>('.service-label')!.textContent = seguros[index].title;
     const heading = dialog.querySelector<HTMLElement>('#service-title')!;
