@@ -29,6 +29,29 @@ if (floatingContact) {
 document.addEventListener('pointerdown', () => { document.documentElement.dataset.inputModality = 'pointer'; }, true);
 document.addEventListener('keydown', event => { if (!event.metaKey && !event.ctrlKey && !event.altKey) document.documentElement.dataset.inputModality = 'keyboard'; }, true);
 
+// Mantém os links de âncora utilizáveis sem acrescentar fragmentos ao endereço.
+document.addEventListener('click', event => {
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const link = (event.target as Element | null)?.closest<HTMLAnchorElement>('a[href^="#"]');
+  if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
+  const fragment = link.getAttribute('href');
+  if (!fragment || fragment.length < 2) return;
+  let id: string;
+  try { id = decodeURIComponent(fragment.slice(1)); } catch { return; }
+  const destination = document.getElementById(id);
+  if (!destination) return;
+  event.preventDefault();
+  if (document.documentElement.dataset.inputModality === 'keyboard') {
+    if (!destination.hasAttribute('tabindex')) {
+      destination.setAttribute('tabindex', '-1');
+      destination.addEventListener('blur', () => destination.removeAttribute('tabindex'), { once: true });
+    }
+    destination.focus({ preventScroll: true });
+  }
+  destination.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
+  if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+});
+
 const panel = document.querySelector<HTMLElement>('#menu-painel');
 const overlay = document.querySelector<HTMLElement>('[data-menu-overlay]');
 const toggles = [...document.querySelectorAll<HTMLButtonElement>('[data-menu-open]')];

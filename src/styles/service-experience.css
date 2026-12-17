@@ -33,3 +33,18 @@ html:not([data-input-modality="pointer"]) .quote-form :is(input,select,textarea)
  .service-photo>span{left:24px;bottom:20px}
  .service-experience .service-close{top:max(18px,env(safe-area-inset-top));margin-right:max(18px,env(safe-area-inset-right))}
 }
+
+/* Distribuição fluida das apresentações no mobile. */
+@media(max-width:767px){
+ .service-experience-layout{grid-template-rows:minmax(130px,28dvh) minmax(min-content,1fr)}
+ .service-content{padding-bottom:max(24px,env(safe-area-inset-bottom));justify-content:space-between}
+ .service-label{margin-bottom:15px}
+ .service-content h2{margin-bottom:15px}
+ .service-details{margin-top:18px;padding-top:16px}
+ .service-details .eyebrow{margin-bottom:11px}
+ .service-list{gap:8px}
+ .service-note{margin-top:15px}
+ .service-personal{margin:14px 0 18px}
+ .service-quote{margin-top:0}
+}
+@media(max-width:767px) and (max-height:700px){.service-experience-layout{grid-template-rows:minmax(90px,18dvh) minmax(min-content,1fr)}}
