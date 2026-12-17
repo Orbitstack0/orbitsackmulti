@@ -24,9 +24,7 @@ html:not([data-input-modality="pointer"]) .quote-form :is(input,select,textarea)
 @media(max-width:767px){
  .whatsapp-float{width:49px;height:49px;padding:0 12px;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom))}
  .whatsapp-float .whatsapp-icon{width:25px;height:25px}
- body:has(.quote-form :focus) .whatsapp-float{opacity:0;visibility:hidden;pointer-events:none}
 }
-@media(max-width:767px){.whatsapp-float.content-overlap:not(:focus-visible){opacity:0;visibility:hidden;pointer-events:none}}
 
 @media(min-width:768px){.whatsapp-float.content-overlap:not(:focus-visible){opacity:0;visibility:hidden;pointer-events:none}}
 

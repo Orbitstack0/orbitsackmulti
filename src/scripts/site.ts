@@ -3,16 +3,16 @@ import { seguros } from '../data/seguros';
 import { apresentacoes } from '../data/apresentacoes';
 import { contato } from '../data/contato';
 
-// Em telas móveis, não deixar o atalho encobrir conteúdo ou controles.
+// No desktop, evitar que o atalho encubra os créditos do rodapé.
 const floatingContact = document.querySelector<HTMLElement>('.whatsapp-float');
 if (floatingContact) {
   const mobile = window.matchMedia('(max-width: 767px)');
   let frame = 0;
   const updateContactOverlap = () => {
     frame = 0;
-    if (document.activeElement === floatingContact) { floatingContact.classList.remove('content-overlap'); return; }
+    if (mobile.matches || document.activeElement === floatingContact) { floatingContact.classList.remove('content-overlap'); return; }
     const a = floatingContact.getBoundingClientRect();
-    const targets = mobile.matches ? 'main p,main h1,main h2,main h3,main address,main summary,main a,main button,main input,main select,main textarea,footer a,footer p' : '.footer-bottom span';
+    const targets = '.footer-bottom span';
     const overlaps = [...document.querySelectorAll<HTMLElement>(targets)].some(element => {
       if (!element.getClientRects().length) return false;
       const b = element.getBoundingClientRect();
